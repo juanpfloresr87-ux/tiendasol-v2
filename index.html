@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiendaSol – Prototipo II</title>
+<style>
+:root{--g:#1f7a4d;--d:#14213d;--y:#f4b400;--bg:#f3f6f4;--t:#1b1f23;--fs:15px}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t);display:flex;justify-content:center;padding:16px}
+.wrap{width:100%;max-width:400px}
+.note{font-size:12px;color:#555;text-align:center;margin-bottom:8px}
+.phone{background:#fff;border-radius:26px;border:6px solid var(--d);overflow:hidden;min-height:690px;display:flex;flex-direction:column;font-size:var(--fs)}
+.bar{background:var(--g);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.bar button{background:#fff;color:var(--g);border:0;border-radius:14px;padding:5px 10px;font-weight:700;font-size:12px;cursor:pointer}
+main{flex:1;padding:12px;overflow:auto}
+.scr{display:none}.scr.on{display:block}
+h2{font-size:1.05em;margin-bottom:8px}
+.sm{font-size:.8em;color:#555}
+.btn{display:block;width:100%;padding:13px;border-radius:10px;border:2px solid var(--g);background:var(--g);color:#fff;font-weight:700;font-size:1em;margin-top:10px;cursor:pointer}
+.btn.o{background:#fff;color:var(--g)}
+.eta{display:inline-block;background:var(--y);border-radius:10px;padding:1px 8px;font-weight:700}
+.alert{background:#e8f5ee;border:1px solid var(--g);border-radius:10px;padding:8px;margin-top:8px;display:none}
+.row{display:flex;justify-content:space-between;align-items:center;border:1px solid #dde3df;border-radius:10px;padding:9px;margin-bottom:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--d);background:#fff;font-size:1.1em;font-weight:700;cursor:pointer}
+.qty span{display:inline-block;width:24px;text-align:center;font-weight:700}
+.pay{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chip{background:#e8f5ee;border:1px solid var(--g);color:var(--g);border-radius:16px;padding:4px 10px;font-size:.8em;font-weight:700}
+.opt{display:flex;gap:8px;align-items:flex-start;border:2px solid #dde3df;border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer}
+.opt.sel{border-color:var(--g);background:#f0faf4}
+.steps{background:#fff8e1;border:1px solid var(--y);border-radius:10px;padding:8px 10px;margin-top:10px}
+.steps ol{padding-left:20px}.steps li{margin:3px 0}
+#qr{display:block;margin:8px auto;border:4px solid var(--d)}
+textarea,select{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;margin-top:6px}
+nav{display:flex;border-top:1px solid #ddd}
+nav button{flex:1;padding:12px 2px;border:0;background:#fff;font-weight:600;font-size:.8em;cursor:pointer}
+nav button.on{background:#e8f5ee;color:var(--g);font-weight:800}
+.eco{font-size:.8em;color:var(--g);font-weight:700;margin-top:8px}
+</style></head><body>
+<div class="wrap">
+<p class="note">Prototipo II · TiendaSol · maqueta interactiva (Solucionar para Cambiar, UVM)</p>
+<div class="phone">
+ <div class="bar"><span>☀ TiendaSol</span><button id="big" aria-pressed="false">Aa Letra grande</button></div>
+ <main>
+  <section class="scr on" id="s0">
+   <h2>Ruta de hoy · Zibatá</h2>
+   <svg viewBox="0 0 340 150" width="100%" role="img" aria-label="Mapa de la ruta con paradas">
+    <rect width="340" height="150" rx="10" fill="#e9f2ec"/>
+    <path id="route" d="M30 110 L110 110 L110 45 L230 45 L230 105 L310 105" fill="none" stroke="#1f7a4d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>
+    <path d="M30 110 L110 110 L110 45 L230 45 L230 105 L310 105" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/>
+    <g font-size="11" font-weight="700" text-anchor="middle">
+     <circle cx="30" cy="110" r="9" fill="#14213d"/><text x="30" y="132" fill="#14213d">Parada A</text>
+     <circle cx="170" cy="45" r="11" fill="#f4b400" stroke="#14213d" stroke-width="2"/><text x="170" y="26" fill="#14213d">📍 Tu calle</text>
+     <circle cx="310" cy="105" r="9" fill="#14213d"/><text x="298" y="132" fill="#14213d">Parada C</text>
+    </g>
+    <g id="unit"><circle r="12" fill="#fff" stroke="#1f7a4d" stroke-width="3"/><text y="5" font-size="14" text-anchor="middle">🚐</text></g>
+   </svg>
+   <p style="margin-top:6px">Llega a <b>Tu calle</b> en <span class="eta" id="eta">12 min</span></p>
+   <p class="sm" id="hora">Horario: llega a las 5:12 p. m. · Batería solar: 86 % · Unidad eléctrica</p>
+   <label class="opt" style="margin-top:8px"><input type="checkbox" id="av" checked> <span><b>Avisarme cuando esté a 5 min</b><br><span class="sm">Recibes una notificación para salir a tiempo.</span></span></label>
+   <div class="alert" id="al">🔔 <b>¡Tu tienda ya casi llega!</b> Está a 5 min de Tu calle.</div>
+   <button class="btn" onclick="go(1)">Ver productos</button>
+   <button class="btn o" id="sim">Simular avance de la unidad</button>
+  </section>
+
+  <section class="scr" id="s1">
+   <h2>Productos disponibles</h2>
+   <p class="sm">Formas de pago que aceptamos (las ves antes de reservar):</p>
+   <div class="pay"><span class="chip">💵 Efectivo al recoger</span><span class="chip">💳 Tarjeta en línea</span><span class="chip">🏦 Transferencia</span></div>
+   <div id="list"></div>
+   <button class="btn" onclick="go(2)" id="rev">Revisar reserva · $0</button>
+  </section>
+
+  <section class="scr" id="s2">
+   <h2>Tu reserva</h2>
+   <div id="res"></div>
+   <p style="font-weight:800;text-align:right;margin:6px 0" id="tot"></p>
+   <h2>Forma de pago</h2>
+   <div class="opt sel" data-p="Efectivo al recoger"><span>💵</span><span><b>Efectivo al recoger</b><br><span class="sm">Pagas en la parada, sin pago digital.</span></span></div>
+   <div class="opt" data-p="Tarjeta en línea"><span>💳</span><span><b>Tarjeta en línea</b><br><span class="sm">Pagas ahora y solo recoges.</span></span></div>
+   <div class="opt" data-p="Transferencia"><span>🏦</span><span><b>Transferencia</b><br><span class="sm">Subes tu comprobante en la app.</span></span></div>
+   <button class="btn" onclick="go(3)">Confirmar reserva</button>
+  </section>
+
+  <section class="scr" id="s3">
+   <h2>¡Reserva confirmada!</h2>
+   <p class="sm" id="pg"></p>
+   <canvas id="qr" width="132" height="132"></canvas>
+   <p class="sm" style="text-align:center">Folio TS-0001</p>
+   <div class="steps"><b>¿Cómo uso mi código QR?</b>
+    <ol><li>Espera la unidad en tu parada.</li><li>Muestra este código al personal (no hay que imprimirlo).</li><li>Revisa tus productos, paga si elegiste efectivo y listo.</li></ol></div>
+   <div class="eco" id="eco">🌱 Huella ecológica: ahorraste un viaje en auto y evitaste ~1.2 kg de CO₂ (estimado).</div>
+   <p style="margin-top:10px"><b>¿Cómo fue tu experiencia?</b></p>
+   <select><option>Muy buena</option><option>Buena</option><option>Regular</option><option>Mala</option></select>
+   <textarea rows="2" placeholder="Escribe una sugerencia (opcional)"></textarea>
+   <button class="btn o" onclick="this.textContent='¡Gracias por tu sugerencia!'">Enviar sugerencia</button>
+  </section>
+ </main>
+ <nav><button class="on">Mapa</button><button>Productos</button><button>Reserva</button><button>Listo</button></nav>
+</div></div>
+<script>
+const P=[["Leche 1 L",28],["Pan de caja",42],["Agua 5 L",32],["Huevo 12 pzas",48]],q=[2,1,1,0];
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('nav button')];
+function go(i){document.querySelectorAll('.scr').forEach((s,k)=>s.classList.toggle('on',k==i));tabs.forEach((t,k)=>t.classList.toggle('on',k==i));if(i==2)reserva();if(i==3)qr()}
+tabs.forEach((t,i)=>t.onclick=()=>go(i));
+const tot=()=>P.reduce((a,p,i)=>a+p[1]*q[i],0);
+function lista(){$('#list').innerHTML=P.map((p,i)=>`<div class="row"><div><b>${p[0]}</b><br><span class="sm">$${p[1]}</span></div><div class="qty"><button aria-label="menos" onclick="ch(${i},-1)">−</button><span>${q[i]}</span><button aria-label="más" onclick="ch(${i},1)">+</button></div></div>`).join('');$('#rev').textContent='Revisar reserva · $'+tot()}
+function ch(i,d){q[i]=Math.max(0,q[i]+d);lista()}
+function reserva(){$('#res').innerHTML=P.map((p,i)=>q[i]?`<div class="row"><span>${q[i]} × ${p[0]}</span><b>$${p[1]*q[i]}</b></div>`:'').join('');$('#tot').textContent='Total: $'+tot()}
+let pago="Efectivo al recoger";
+document.querySelectorAll('.opt[data-p]').forEach(o=>o.onclick=()=>{document.querySelectorAll('.opt[data-p]').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');pago=o.dataset.p});
+function qr(){$('#pg').textContent='Pago: '+pago+' · Total $'+tot()+' · Recoges en Tu calle';const c=$('#qr').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,132,132);c.fillStyle='#14213d';let s=7;for(let y=0;y<11;y++)for(let x=0;x<11;x++){const f=(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7);s=(s*9301+49297)%233280;if(f||s/233280>.5)c.fillRect(x*12,y*12,12,12)}}
+let m=12,iv;const pts=[[30,110],[110,110],[110,45],[230,45],[230,105],[310,105]];
+function pos(m){const f=Math.min(1,(12-m)/12)*0.5;/* hasta Tu calle (mitad de la ruta) */let L=[0],t=0;for(let i=1;i<pts.length;i++){t+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(t)}let d=f*t*1.0;const mid=L[2]+60; d=(12-m)/12*mid;for(let i=1;i<pts.length;i++)if(d<=L[i]){const r=(d-L[i-1])/(L[i]-L[i-1]);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*r,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*r]}return pts[pts.length-1]}
+function draw(){const[x,y]=pos(m);$('#unit').setAttribute('transform',`translate(${x},${y})`);$('#eta').textContent=m>0?m+' min':'¡Llegó!';$('#hora').textContent='Llegada estimada: 5:12 p. m. · Batería solar: 86 % · Unidad eléctrica'}
+draw();
+$('#sim').onclick=()=>{clearInterval(iv);m=12;$('#al').style.display='none';iv=setInterval(()=>{m--;draw();if(m==5&&$('#av').checked)$('#al').style.display='block';if(m<=0)clearInterval(iv)},500)};
+$('#big').onclick=function(){const on=this.getAttribute('aria-pressed')!='true';this.setAttribute('aria-pressed',on);document.documentElement.style.setProperty('--fs',on?'19px':'15px');this.textContent=on?'Aa Letra normal':'Aa Letra grande'};
+lista();
+</script></body></html>
